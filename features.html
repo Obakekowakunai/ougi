@@ -134,8 +134,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 28px;padding:2
 .lead{font:400 clamp(19px,2vw,23px)/1.8 var(--serif);text-wrap:pretty}
 .steps{list-style:none;padding:0;margin-top:30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:st}
 .steps li{counter-increment:st;padding:22px 22px 24px;border-radius:24px;background:color-mix(in srgb,#fff 55%,transparent)}
-.steps li::before{content:counter(st);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--sel);color:#fff;font:400 17px/1 var(--sans);margin-bottom:12px}
-.steps b{display:block;font:400 21px/1.5 var(--serif)}
+.steps li::before{content:counter(st);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--sel);color:#fff;font:400 16px/1 var(--sans);margin-right:10px;vertical-align:3px}
+.steps b{display:inline;font:400 21px/1.5 var(--serif)}
 .steps span{display:block;margin-top:4px;font-size:15px;line-height:1.75;text-wrap:pretty}
 .from{margin-top:48px}
 .from h3{font:400 clamp(24px,2.6vw,32px)/1.5 var(--serif)}
@@ -147,7 +147,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 28px;padding:2
 .from details[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
 .from details p{padding:0 0 18px;font-size:15px;line-height:1.85;text-wrap:pretty}
 .from kbd{font:inherit;padding:1px 8px;border-radius:7px;background:color-mix(in srgb,#fff 60%,transparent);white-space:nowrap}
-@media(max-width:820px){.steps{grid-template-columns:1fr}}
+@media(max-width:820px){.steps{grid-template-columns:1fr}.lead br{display:none}}
 </style>
 </head>
 <body>
