@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>機能紹介 Ougi</title>
+<title>機能紹介 Ougi Android用ブラウザ</title>
 <link rel="alternate" hreflang="ja" href="https://obakekowakunai.github.io/ougi/features.html">
 <link rel="alternate" hreflang="en" href="https://obakekowakunai.github.io/ougi/en/features.html">
 <meta name="description" content="扇を回す、ひとあおぎ、ひとふでがき、読書モード、プライバシーの守り。Android用ブラウザOugiの機能を紹介します。">
-<meta property="og:title" content="機能紹介 Ougi">
+<meta property="og:title" content="機能紹介 Ougi Android用ブラウザ">
 <meta property="og:description" content="Android用の無料ブラウザ Ougi でできること">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://obakekowakunai.github.io/ougi/features.html">
@@ -532,7 +532,7 @@ try{const n=localStorage.getItem('ougi-color'),t=THEMES.find(t=>t.n===n);if(t)se
  b.onclick=()=>show(b.getAttribute('aria-expanded')!=='true');
  addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on')){show(false);b.focus()}});
  addEventListener('pointerdown',e=>{if(!m.contains(e.target)&&!b.contains(e.target))show(false)});
- for(const a of document.querySelectorAll('[data-lang]'))a.addEventListener('click',()=>{a.hash=location.hash});      /* 言語を替えても、同じ見出しへ */
+ for(const a of document.querySelectorAll('[data-lang]'))a.addEventListener('click',()=>{const t=location.hash&&document.getElementById(location.hash.slice(1)),r=t&&t.getBoundingClientRect();a.hash=r&&r.top<innerHeight*.6&&r.bottom>innerHeight*.2?location.hash:''});      /* その見出しを今見ているときだけ、言語を替えても同じ見出しへ */
  m.addEventListener('click',e=>{if(e.target.closest('a'))show(false)})}
 
 /* ---------- ひとふでがきの形（アプリの初期設定と同じ） ---------- */

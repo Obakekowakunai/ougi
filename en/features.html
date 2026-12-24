@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ougi features</title>
+<title>Features of Ougi, a browser for Android</title>
 <link rel="alternate" hreflang="ja" href="https://obakekowakunai.github.io/ougi/features.html">
 <link rel="alternate" hreflang="en" href="https://obakekowakunai.github.io/ougi/en/features.html">
 <meta name="description" content="Spin the fan, Fan Away, draw gestures, reader mode and privacy protection: what you can do with Ougi, a browser for Android.">
-<meta property="og:title" content="Ougi features">
+<meta property="og:title" content="Features of Ougi, a browser for Android">
 <meta property="og:description" content="What you can do with Ougi, a free browser for Android">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://obakekowakunai.github.io/ougi/en/features.html">
@@ -171,6 +171,7 @@ body{line-height:1.7}
 .feature.flip{grid-template-columns:minmax(0,24em) auto}
 .feature.flip .phone{grid-column:2}.feature.flip .tate,.feature.flip .say{grid-column:1}
 #swatches button{font-size:16px}
+@media(min-width:821px) and (min-height:521px){.hero h1{margin:clamp(56px,9svh,96px) 0 0}}
 @media(max-width:820px){
   .hero-top{flex-direction:column}
   .hero-top>div{flex:none}
@@ -563,7 +564,7 @@ try{const n=localStorage.getItem('ougi-color'),t=THEMES.find(t=>t.n===n);if(t)se
  b.onclick=()=>show(b.getAttribute('aria-expanded')!=='true');
  addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on')){show(false);b.focus()}});
  addEventListener('pointerdown',e=>{if(!m.contains(e.target)&&!b.contains(e.target))show(false)});
- for(const a of document.querySelectorAll('[data-lang]'))a.addEventListener('click',()=>{a.hash=location.hash});      
+ for(const a of document.querySelectorAll('[data-lang]'))a.addEventListener('click',()=>{const t=location.hash&&document.getElementById(location.hash.slice(1)),r=t&&t.getBoundingClientRect();a.hash=r&&r.top<innerHeight*.6&&r.bottom>innerHeight*.2?location.hash:''});      
  m.addEventListener('click',e=>{if(e.target.closest('a'))show(false)})}
 
 
