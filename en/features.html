@@ -76,9 +76,10 @@ h1,h2{font-family:var(--serif);font-weight:400}
 .top{max-width:1000px;margin:0 auto;padding:clamp(20px,3vw,36px) clamp(22px,6vw,48px) 0}
 .home{display:inline-flex;align-items:center;gap:.3em;font:400 30px/1 var(--serif);text-decoration:none}
 .icon{width:1.1em;height:1.1em;flex:none}
-h1{font-size:clamp(38px,6vw,72px);line-height:1.4;margin-top:clamp(40px,7vw,90px)}
-.top p{margin-top:10px}
+
+.hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .group{scroll-margin-top:24px;padding-top:clamp(70px,10vw,130px)}
+main>.group:first-child{padding-top:clamp(40px,5vw,64px)}
 .group>h2{font-size:clamp(30px,4vw,50px);line-height:1.5;max-width:1000px;margin:0 auto;padding:0 clamp(22px,6vw,48px)}
 .feature h3{font:400 clamp(26px,3vw,38px)/1.5 var(--serif);align-self:start;margin-top:32px}
 .feature{display:grid;grid-template-columns:auto auto minmax(0,22em);justify-content:center;align-items:center;
@@ -182,8 +183,7 @@ body{line-height:1.7}
 
 <header class="top">
   <a class="home" href="index.html"><svg class="icon" viewBox="18 18 72 72" aria-hidden="true"><defs><linearGradient id="ig" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="108" y2="108"><stop stop-color="#1B1F3B"/><stop offset="1" stop-color="#6D5BD0"/></linearGradient></defs><rect x="18" y="18" width="72" height="72" rx="16" fill="url(#ig)"/><g fill="#fff"><path opacity=".35" d="M24.02 62.95A30 30 0 0 1 29.13 47.22L44.05 57.29A12 12 0 0 0 42.01 63.58ZM78.87 47.22A30 30 0 0 1 83.98 62.95L65.99 63.58A12 12 0 0 0 63.95 57.29Z"/><path opacity=".55" d="M30.36 45.53A30 30 0 0 1 43.74 35.81L49.9 52.72A12 12 0 0 0 44.54 56.61ZM64.26 35.81A30 30 0 0 1 77.64 45.53L63.46 56.61A12 12 0 0 0 58.1 52.72Z"/><path d="M45.73 35.16A30 30 0 0 1 62.27 35.16L57.31 52.46A12 12 0 0 0 50.69 52.46Z"/><circle cx="54" cy="64" r="3.5"/></g></svg>Ougi</a>
-  <h1>What Ougi can do</h1>
-  <p>See each one in motion.</p>
+  <h1 class="hide">Ougi features</h1>
 </header>
 
 <main>
