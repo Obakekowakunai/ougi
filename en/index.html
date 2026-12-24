@@ -141,6 +141,14 @@ footer{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 28px;padding:2
   .hero .store:not(.badge){white-space:nowrap;padding:9px clamp(12px,4.4vw,20px);font-size:clamp(14px,4.07vw,16px)}
   #swatches{gap:18px 4px}#swatches button{width:108px}#swatches canvas{width:96px;height:58px}
 }
+
+@media(max-height:520px) and (min-width:560px){
+  .hero{min-height:290px}
+  .hero-top{padding:22px clamp(24px,6vw,64px) 0}
+  .name{font-size:44px}.what{margin-top:12px}
+  .hero h1{font-size:clamp(20px,7.6svh,34px);margin:4px clamp(124px,15vw,150px) 0 0}
+  #kaname{left:43%}
+}
 @media(prefers-reduced-motion:reduce){#glow i{animation:none;opacity:.7}html{scroll-behavior:auto}*{transition:none!important}.hero h1 span{opacity:1!important}}
 
 .tate{writing-mode:horizontal-tb;letter-spacing:0;white-space:normal;line-height:1.25;text-wrap:balance}
@@ -165,6 +173,13 @@ body{line-height:1.7}
   .feature .phone,.feature.flip .phone,.feature .tate,.feature.flip .tate,.feature .say,.feature.flip .say{grid-column:1;grid-row:auto;align-self:auto;justify-self:center;width:auto;max-width:21em}
   .feature .phone,.feature.flip .phone{width:226px}
   .feature .tate,.feature.flip .tate{text-align:center}
+}
+@media(max-height:520px) and (min-width:560px){
+  .hero-top{flex-direction:row}
+  .hero-top>div{flex:1 1 0}
+  .m{display:inline}
+  .hero h1{align-self:auto;text-align:left;line-height:1.2;font-size:clamp(20px,8svh,32px);margin:clamp(56px,22svh,90px) 0 0}
+  .hero h1 .shut{margin-top:.28em}
 }
 </style>
 </head>
@@ -477,7 +492,8 @@ try{const n=localStorage.getItem('ougi-color'),t=THEMES.find(t=>t.n===n);if(t)se
 
 const hero=document.getElementById('hero'),kn=document.getElementById('kaname'),hc=document.getElementById('heroFan');
 const H={p:still?1:0,to:still?1:0,sel:null,drag:null,last:0,next:900,label:'',lt:0,manual:false,fx:[],glow:still?1:0};
-const geo=()=>{const w=hc.clientWidth,h=hc.clientHeight;return{x:w/2,y:h-40,R:Math.min(w*.45,h*.5,470)}};
+const wide=matchMedia('(max-height:520px) and (min-width:560px)');
+const geo=()=>{const w=hc.clientWidth,h=hc.clientHeight;if(wide.matches)return{x:w*.43,y:h-34,R:h*.44};return{x:w/2,y:h-40,R:Math.min(w*.45,h*.5,470)}};
 function setOpen(v){
   if(v&&!H.to&&!still)H.fx=[{at:performance.now(),ms:sceneMs(theme),th:theme,id:Math.random()*1e9|0}];
   H.to=v?1:0;hero.classList.toggle('is-open',v);hero.classList.toggle('is-shut',!v);kn.setAttribute('aria-expanded',v)}
