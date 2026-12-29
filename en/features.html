@@ -204,7 +204,7 @@ body{line-height:1.7}
     <li><a href="features.html#fan">Get more from the fan</a></li>
     <li><a href="features.html#hitofude">Draw gestures</a></li>
     <li><a href="features.html#hitoaogi">Fan Away</a></li>
-    <li><a href="features.html#read">Read and keep</a></li>
+    <li><a href="features.html#read">Read, keep and connect</a></li>
     <li><a href="features.html#safe">Privacy and safety</a></li>
     <li><a href="features.html#move">Move from another browser</a></li>
   </ul>
@@ -229,12 +229,12 @@ body{line-height:1.7}
   <div class="feature flip">
     <div class="phone"><canvas id="dSpin" role="img" aria-label="Tracing below the fan spins it and brings the next set of tabs around"></canvas></div>
     <h3 class="tate">Spin the fan.</h3>
-    <div class="say"><p>Lots of tabs or bookmarks? Trace an arc below the fan.</p><p class="how">Left to right for the next set, right to left for the previous one.</p></div>
+    <div class="say"><p>Lots of tabs or bookmarks? Trace an arc below the fan.</p><p class="how">Left to right for the next set, right to left for the previous one.<br>Thin lines along the fan’s edge show how many sets are left.</p></div>
   </div>
   <div class="feature">
-    <div class="phone"><canvas id="dFlick" role="img" aria-label="Flicking the handle right moves to the next tab, and tapping it opens search"></canvas></div>
+    <div class="phone"><canvas id="dFlick" role="img" aria-label="Flicking the handle sideways changes tabs, tapping it opens search, and pulling it down opens a new tab"></canvas></div>
     <h3 class="tate">Skip the fan.</h3>
-    <div class="say"><p>Flick the handle left or right to change tabs. Tap it to search.</p><p class="how">You can change these actions in Settings.</p></div>
+    <div class="say"><p>Flick the handle left or right to change tabs. Pull it down for a new tab. Tap it to search.</p><p class="how">Slide back to the middle before you let go, and nothing happens.<br>You can change these actions in Settings.</p></div>
   </div>
   <div class="wide"><dl class="pairs">
     <div><dt>Rearrange it</dt><dd>The fan holds three to eight actions, and your favorite sites can go there too.</dd></div>
@@ -263,7 +263,7 @@ body{line-height:1.7}
 </section>
 
 <section class="group" id="read">
-  <h2>Read and keep</h2>
+  <h2>Read, keep and connect</h2>
   <div class="feature flip">
     <div class="phone"><canvas id="dRead" role="img" aria-label="A page with ads turns into a clean, easy-to-read view"></canvas></div>
     <h3 class="tate">Reader mode.</h3>
@@ -275,7 +275,9 @@ body{line-height:1.7}
     <div><dt>Translate page</dt><dd>Read pages in other languages, using Google Translate.</dd></div>
     <div><dt>Read later</dt><dd>Set aside pages that catch your eye.</dd></div>
     <div><dt>Print or PDF</dt><dd>Print a page or save it as a PDF.</dd></div>
-    <div><dt>Backup</dt><dd>Put bookmarks, memos, history and settings in a single file.</dd></div>
+    <div><dt>Backup</dt><dd>Put bookmarks, memos, history and settings in a single file. You get a reminder if it’s been a while.</dd></div>
+    <div><dt>Password autofill</dt><dd>Fill in passwords saved in Google Password Manager or a similar service. Ougi doesn’t store them.</dd></div>
+    <div><dt>Share buttons</dt><dd>Share buttons on websites open your apps, such as X and LINE.</dd></div>
   </dl></div>
 </section>
 
@@ -291,7 +293,7 @@ body{line-height:1.7}
       <div><dt>“Do not track” signal</dt><dd>Sends the signal to every site. Whether they respect it is up to them.</dd></div>
     </dl></div>
     <div class="guard"><h3>On from the start</h3><p>Turn one off if it causes trouble.</p><dl class="pairs">
-      <div><dt><i class="sw on"></i>Ad block</dt><dd>Stops ad requests using a public list.</dd></div>
+      <div><dt><i class="sw on"></i>Ad block</dt><dd>Stops ad requests using a public list. The list updates itself about once a week, and you can allow ads on a site that doesn’t display properly.</dd></div>
       <div><dt><i class="sw on"></i>Block trackers</dt><dd>Stops requests that follow you around, and third-party cookies.</dd></div>
       <div><dt><i class="sw on"></i>Block click-through ads</dt><dd>Keeps ad pages from opening behind your back when you tap a video or link.</dd></div>
       <div><dt><i class="sw on"></i>Remove tracking parameters</dt><dd>Strips utm_source, fbclid and similar tags from addresses.</dd></div>
@@ -482,6 +484,23 @@ function particles(c,o,t){const e=EFFECT[o.th.n],f=seeded(o.id),u=o.u,out=1-(1-t
   c.restore();
 }
 
+function nanten(c,t,s,L){const u=s.u,R=s.r,al=life(t,.05,.1),HIT=.71,sh=t>HIT?sin((t-HIT)*40)*6*u*(1-span(t,HIT,1)):0,g=out(span(t,0,.25));
+  const b=s.at(R*1.02,-L*R*1.15),h0=s.at(R*1.62,L*R*.4),tip=[b[0]+(h0[0]-b[0])*g+sh*.5,b[1]+(h0[1]-b[1])*g],m=[(b[0]+tip[0])/2,(b[1]+tip[1])/2-R*.22*g],at=v=>[0,1].map(k=>b[k]*(1-v)**2+m[k]*2*(1-v)*v+tip[k]*v*v);
+  c.globalAlpha=al;c.lineCap='round';c.strokeStyle='#5A3A28';c.lineWidth=3*u;c.beginPath();c.moveTo(...b);c.quadraticCurveTo(...m,...tip);c.stroke();
+  const f=span(t,HIT+.01,HIT+.25),leaf=([x,y],l,w,d,col,snow=0)=>{c.save();c.translate(x,y);c.rotate(d*D);c.fillStyle=col;c.beginPath();c.moveTo(0,0);c.bezierCurveTo(w,-l*.3,w*.8,-l*.8,0,-l);c.bezierCurveTo(-w*.8,-l*.8,-w,-l*.3,0,0);c.fill();c.strokeStyle='#2E6B3A';c.lineWidth=.9*u;c.beginPath();c.moveTo(0,-1);c.lineTo(0,-l*.9);c.stroke();c.restore();
+    
+    if(snow>0&&f<1){const k=d>0?-1:1;c.save();c.translate(x,y);c.rotate(d*D);c.translate(0,f*f*l*1.6);c.globalAlpha=al*snow*(1-f);c.fillStyle='#fff';c.strokeStyle='#C9D6E6';c.lineWidth=.7*u;c.beginPath();c.moveTo(k*w*.55,-l*.22);c.bezierCurveTo(k*w*.95,-l*.55,k*w*.6,-l*.86,0,-l*.97);c.bezierCurveTo(k*w*.15,-l*.7,k*w*.12,-l*.45,k*w*.55,-l*.22);c.closePath();c.fill();c.stroke();c.restore()}};
+  for(const[v,d]of[[.3,-50],[.5,30],[.72,-40],[.88,25]]){const q=out(span(t,.05+v*.15,.2+v*.15));if(q<=0)continue;leaf(at(v),17*u*q,5*u,d*L,'#3E8A4C',v>=.5?out(span(t,.2+v*.15,.32+v*.15)):0);leaf(at(v),13*u*q,4*u,(d+30*Math.sign(d))*L,'#5AA060')}
+  const q=out(span(t,.18,.35))*u;if(q<=0)return;const X=tip[0]+sh,Y=tip[1]+9*u,dot=(x,y,r,col)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,TAU);c.fill()};
+  c.strokeStyle='#5A3A28';c.lineWidth=1.2*u;c.beginPath();c.moveTo(...tip);c.lineTo(X,Y);c.stroke();
+  for(const[x,y]of[[0,0],[-7,4],[7,4],[-3,9],[4,10],[0,15],[-9,11],[9,12]]){dot(X+x*q,Y+y*q,3.6*q,'#D8263A');dot(X+x*q-u,Y+y*q-1.2*u,u,'rgba(255,255,255,.8)')}
+  if(f<=0){                                             
+    const cap=dy=>{c.beginPath();for(const[x,y,z]of[[0,-2.6,3.3],[-7,2.4,3.3],[7,2.4,3.3],[-9,9.4,2.6],[9,10.4,2.6],[0,-3.2,4.6],[-4,-.2,3.4],[4,-.2,3.4]]){const a=X+x*q,b=Y+(y+dy)*q;c.moveTo(a+z*q,b);c.arc(a,b,z*q,0,TAU)}};
+    c.fillStyle='#A9BCCF';cap(.8);c.fill();c.fillStyle='#C9D6E6';cap(0);c.fill();c.save();cap(0);c.clip();c.fillStyle='#fff';cap(-1.1);c.fill();c.restore();
+    c.beginPath();c.ellipse(X+7*q,Y+6.2*q,1.1*q,1.7*q,0,0,TAU);c.fillStyle='#fff';c.fill()}
+  else if(f<1){const r=seeded(5);for(let i=0;i<10;i++){const x=X+(r()-.5)*20*u+sin(f*6+i)*3*u,y=Y+f*f*R*.45+r()*6*u,z=(1.5+r()*2)*u;c.globalAlpha=al*(1-f);dot(x,y,z*1.1,'rgba(143,163,184,.5)');dot(x,y,z,'#fff')}}
+  c.globalAlpha=1}
+
 const SCENE={
  '江戸紫':{ms:1600,d(c,t,s){              
   const pal=['#B3A6FF','#FF9EC7','#FFD97A','#fff'];
@@ -503,8 +522,9 @@ const SCENE={
   for(let k=0;k<2;k++){const dr=(k?1:-1)*(.3+s.f()*.4),l=span(t,k*.18,k*.18+.82);if(l<=0||l>=1)continue;const[x,y]=s.at(s.r*(.2+1.5*out(l)),dr*s.r*l+sin(l*9)*8*s.u),w=26*s.u*abs(cos(l*60+k));
    c.globalAlpha=life(l,.05,.35);c.lineCap='round';c.strokeStyle='#C9A266';c.lineWidth=2.5*s.u;c.beginPath();c.moveTo(x,y);c.lineTo(x,y+22*s.u);c.stroke();c.strokeStyle='#B69158';c.lineWidth=5*s.u;c.beginPath();c.moveTo(x-w,y);c.lineTo(x+w,y);c.stroke();
    c.globalAlpha*=.35;c.strokeStyle='#fff';c.lineWidth=s.u;c.beginPath();c.ellipse(x,y,26*s.u,4*s.u,0,0,TAU);c.stroke()}}},
- '雪':{ms:2100,d(c,t,s){                  
-  const L=s.f()<.5?1:-1,m=span(t,.05,.92),hp=m*3,hi=Math.min(2,Math.floor(hp)),q=hp-hi,A=v=>(-90+L*(-75+150*v))*D,pos=(v,h)=>[s.x+cos(A(v))*(s.r*1.2+h),s.y+sin(A(v))*(s.r*1.2+h)],h=26*s.u*Math.max(0,sin(q*PI)),al=life(t,.08,.12),b=15*s.u;
+ '雪':{ms:2800,d(c,T0,s){                 
+  const L=s.f()<.5?1:-1;nanten(c,T0,s,L);const t=span(T0,.22,1);if(t<=0||t>=1)return;
+  const m=span(t,.05,.92),hp=m*3,hi=Math.min(2,Math.floor(hp)),q=hp-hi,A=v=>(-90+L*(-75+150*v))*D,pos=(v,h)=>[s.x+cos(A(v))*(s.r*1.2+h),s.y+sin(A(v))*(s.r*1.2+h)],h=26*s.u*Math.max(0,sin(q*PI)),al=life(t,.08,.12),b=15*s.u;
   c.fillStyle='#fff';for(let n=1;n<=3;n++){const T=.05+.87*n/3,l=span(t,T-.02,T+.25);if(l<=0||l>=1)continue;const[x,y]=pos(n/3,0);for(let k=0;k<7;k++){const a=A(n/3)+(k-3)*22*D;c.globalAlpha=.85*(1-l);c.beginPath();c.arc(x+cos(a)*16*s.u*out(l),y+sin(a)*16*s.u*out(l)+10*s.u*l*l,(1.5+k%3)*s.u,0,TAU);c.fill()}}
   const[x,y]=pos(m,h),z=q<.12||q>.88?.82:1.05;c.save();c.translate(x,y);c.rotate(A(m)+PI/2);c.scale(L/z,z);c.globalAlpha=al;
   for(const[r,X,Y,col]of[[-20,-.26,-.98,'#3E8E4E'],[14,.14,-1.02,'#4FA35E']]){c.save();c.translate(X*b,-b*.6);c.rotate(r*D);c.fillStyle=col;c.beginPath();c.ellipse(0,(Y+.6)*b,b*.19,b*.48,0,0,TAU);c.fill();c.restore()}
@@ -576,6 +596,10 @@ document.getElementById('strokes').innerHTML=[
 
 const cv=id=>document.getElementById(id),W=274,HH=594;
 const dim=(c,p)=>{if(p>.01){c.fillStyle=`rgba(0,0,0,${.25*p})`;c.fillRect(0,0,W,HH)}};
+const shade=(h,f)=>'rgb('+[1,3,5].map(i=>Math.round(Math.min(255,parseInt(h.slice(i,i+2),16)*f))).join()+')';
+
+const lum=c=>c.map(v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+const accent=()=>{let c=[1,3,5].map(i=>parseInt(theme.sel.slice(i,i+2),16));while((.96)/(lum(c)+.05)<3.2)c=c.map(v=>v*.95);return'rgb('+c.map(Math.round).join()+')'};
 const lerp=(a,b,t)=>a+(b-a)*t, segA=(i,n)=>(180+(i+.5)*180/n)*D;
 
 const FAV={
@@ -614,8 +638,11 @@ whenSeen(cv('dSpin'),n=>{
   const L=6400,t=still?2150:n%L,c=scaled(cv('dSpin')),X=137,Y=440,R=126;page(c,0,60);
   const open=out((t-300)/600),close=t>5700?1-io((t-5700)/250):1,p=open*close,s1=io((t-1600)/1000),s2=io((t-3900)/1000),s=180*(s1-s2);
   dim(c,p);
-  if(s>1){drawFan(c,X,Y,R,p,null,theme,TABS2,180-s)}
-  if(s<179)drawFan(c,X,Y,R,p,null,theme,TABS,-s);
+  
+  const rims=(turn,l,g)=>{const N=TABS.length,seg=180*p/N,u=R/140;c.lineCap='round';c.lineWidth=1.6*u;c.strokeStyle=shade(theme.base,.82);
+    for(const[k0,from]of[[l,180],[g,180+180*p-seg]])for(let k=k0;k>0;k--){const i=1.5+.6*k,m=((from+seg/2+turn-270)%360+540)%360-180;c.globalAlpha=(.95-.1*k)*p*clamp(1-(Math.abs(m)-80)/25);if(c.globalAlpha<=.01)continue;c.beginPath();c.arc(X,Y,R+2.6*k*u,(from+turn+i)*D,(from+turn+seg-i)*D);c.stroke()}c.globalAlpha=1};
+  if(s>1){drawFan(c,X,Y,R,p,null,theme,TABS2,180-s);rims(180-s,1,1)}
+  if(s<179){drawFan(c,X,Y,R,p,null,theme,TABS,-s);rims(-s,0,2)}
   const a1=lerp(158,22,s1),a2=lerp(22,158,s2),on1=clamp((t-1250)/250)*clamp((2900-t)/200),on2=clamp((t-3550)/250)*clamp((5200-t)/200),an=t<3200?a1:a2,on=Math.max(on1,on2);
   if(on>0){const r=92,A=an*D,from=(t<3200?158:22)*D;c.globalAlpha=on*.6;c.strokeStyle='#fff';c.lineWidth=5;c.lineCap='round';c.beginPath();c.arc(X,Y,r,from,A,t<3200);c.stroke();c.globalAlpha=1;finger(c,X+Math.cos(A)*r,Y+Math.sin(A)*r,on)}
 });
@@ -625,12 +652,12 @@ const WORD='cafes nearby',MORE=['open now','with wifi','for lunch','breakfast'];
 function searchBox(c,p,t){
   const rr=(x,y,w,h,r,col)=>{c.fillStyle=col;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()},
     glass=(x,y,k,col)=>{c.save();c.translate(x,y);c.scale(k,k);c.fillStyle=col;c.fill(ITEMS[3][1],'evenodd');c.restore()},
-    n=Math.floor(clamp((t-5700)/900)*WORD.length),word=WORD.slice(0,n),rows=t>6500?MORE.length:0,ink='#1D1B20',sub='#49454F',X=9,Y0=12,FW=W-18-12;
+    n=Math.floor(clamp((t-5700)/900)*WORD.length),word=WORD.slice(0,n),rows=t>6500?MORE.length:0,ink='#1D1B20',sub='#49454F',AC=accent(),X=9,Y0=12,FW=W-18-12;
   c.fillStyle=`rgba(0,0,0,${.28*p})`;c.fillRect(0,0,W,HH);
   
   c.save();c.translate(0,(1-p)*190);rr(0,HH-184,W,184,0,'#E9E8EE');
   for(let r=0;r<3;r++){const m=[10,9,7][r],x0=(W-m*26+4)/2;for(let q=0;q<m;q++)rr(x0+q*26,HH-174+r*39,22,32,5,'#fff')}
-  rr(9,HH-135+39,30,32,5,'#D3D1DB');rr(W-39,HH-96,30,32,5,'#D3D1DB');rr(9,HH-57,38,32,16,'#D3D1DB');rr(53,HH-57,W-106,32,5,'#fff');rr(W-47,HH-57,38,32,16,'#7B68E0');
+  rr(9,HH-135+39,30,32,5,'#D3D1DB');rr(W-39,HH-96,30,32,5,'#D3D1DB');rr(9,HH-57,38,32,16,'#D3D1DB');rr(53,HH-57,W-106,32,5,'#fff');rr(W-47,HH-57,38,32,16,AC);
   c.restore();
   
   c.save();c.globalAlpha=p;c.translate(0,(1-p)*-11);
@@ -638,11 +665,11 @@ function searchBox(c,p,t){
   rr(X+6,Y0+6,FW,40,20,'#F2EFF8');glass(X+16,Y0+18,.68,sub);
   c.font='14px '+SANS;c.textAlign='start';
   const tx=X+41,ty=Y0+31;
-  if(n){c.fillStyle=ink;c.fillText(word,tx,ty);if(t%900<520){c.fillStyle='#7B68E0';c.fillRect(tx+c.measureText(word).width+1.5,Y0+17,1.5,18)}}
-  else{const u='https://example.com';rr(tx-1,Y0+16,c.measureText(u).width+2,20,2,'#7B68E055');c.fillStyle=ink;c.fillText(u,tx,ty)}
+  if(n){c.fillStyle=ink;c.fillText(word,tx,ty);if(t%900<520){c.fillStyle=AC;c.fillRect(tx+c.measureText(word).width+1.5,Y0+17,1.5,18)}}
+  else{const u='https://example.com';c.save();c.globalAlpha*=.33;rr(tx-1,Y0+16,c.measureText(u).width+2,20,2,AC);c.restore();c.fillStyle=ink;c.fillText(u,tx,ty)}
   const cx=X+6+FW-50,cy=Y0+26,ax=X+6+FW-19;
   c.strokeStyle=sub;c.lineWidth=1.6;c.lineCap='round';c.beginPath();c.moveTo(cx-4,cy-4);c.lineTo(cx+4,cy+4);c.moveTo(cx+4,cy-4);c.lineTo(cx-4,cy+4);c.stroke();
-  c.fillStyle='#7B68E0';c.beginPath();c.arc(ax,cy,14.5,0,TAU);c.fill();
+  c.fillStyle=AC;c.beginPath();c.arc(ax,cy,14.5,0,TAU);c.fill();
   c.strokeStyle='#fff';c.lineCap='butt';c.lineWidth=1.7;c.beginPath();c.moveTo(ax-6,cy);c.lineTo(ax+5,cy);c.moveTo(ax,cy-5.5);c.lineTo(ax+5.5,cy);c.lineTo(ax,cy+5.5);c.stroke();
   for(let r=0;r<rows;r++){const y=Y0+52+r*31;glass(X+14,y+8,.62,ink);c.fillStyle=ink;c.font='13.5px '+SANS;c.fillText(WORD+' '+MORE[r],tx,y+21);
     
@@ -651,13 +678,21 @@ function searchBox(c,p,t){
 
 
 whenSeen(cv('dFlick'),n=>{
-  const L=8900,t=still?1150:n%L,c=scaled(cv('dFlick')),X=137,Y=566,k1=io((t-1000)/420),k2=io((t-2900)/420),k=k1-k2;
+  const L=11700,t=still?1200:n%L,c=scaled(cv('dFlick')),X=137,Y=566,k=io((t-1400)/420)-io((t-3200)/420),nt=io((t-9700)/350)*(1-io((t-11350)/300));
   if(k<=0)page(c,0,60);else if(k>=1)page(c,1,60);else{page(c,0,60,-W*k);page(c,1,60,W*(1-k))}
+  if(nt>0){                                             
+    c.save();c.globalAlpha=nt;c.translate(0,(1-nt)*40);c.fillStyle=theme.ground;c.fillRect(0,0,W,HH);
+    const g=c.createRadialGradient(190,170,0,190,170,190);g.addColorStop(0,theme.glow);g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(0,0,W,HH);
+    c.fillStyle='rgba(255,255,255,.75)';c.beginPath();c.roundRect(24,196,W-48,42,21);c.fill();c.save();c.translate(38,208);c.scale(.72,.72);c.fillStyle='#49454F';c.fill(ITEMS[3][1],'evenodd');c.restore();
+    for(let i=0;i<8;i++){c.fillStyle='rgba(255,255,255,.55)';c.beginPath();c.roundRect(34+i%4*56,268+(i>>2)*60,38,38,12);c.fill()}c.restore()}
   const sb=io((t-4900)/350)*(1-io((t-8350)/300));
   if(sb>0){searchBox(c,sb,t)}
-  if(sb<.02)drawFan(c,X,Y,126,0,null);
-  const fl=(s,d)=>{const q=io((t-s)/260),a=clamp((t-s+250)/150)*clamp((s+480-t)/150);if(a>0)finger(c,X+d*(q*80),Y,a);if(t>s+250&&t<s+1100)pill(c,d>0?'Next tab':'Previous tab',470,clamp((t-s-250)/150)*clamp((s+1100-t)/200))};
-  fl(850,1);fl(2750,-1);
+  let hx=0,hy=0;const tag=[];
+  for(const[s,dx,dy,w]of[[700,1,0,'Next tab →'],[2500,-1,0,'← Previous tab'],[9000,0,1,'↓ New tab']]){
+    const q=io((t-s)/300)*(1-io((t-s-700)/180)),a=clamp((t-s+250)/150)*clamp((s+860-t)/140);if(a<=0)continue;
+    hx+=dx*20*q;hy+=dy*12*q;tag.push([w,clamp((t-s-180)/120)*clamp((s+860-t)/160),()=>finger(c,X+dx*q*62,Y+dy*q*22,a)])}
+  if(sb<.02)drawFan(c,X+hx,Y+hy,126,0,null);
+  for(const[w,a,f]of tag){f();if(a>0){c.save();c.globalAlpha=a;c.font='13px '+SANS;c.textAlign='center';const z=c.measureText(w).width+24;c.fillStyle='rgba(32,29,46,.9)';c.beginPath();c.roundRect(X-z/2,Y-74,z,28,14);c.fill();c.fillStyle='#fff';c.fillText(w,X,Y-55.5);c.restore()}}
   const ta=clamp((t-4500)/150)*clamp((4900-t)/120);if(ta>0)finger(c,X,Y,ta);const v=(t-4750)/320;if(v>0&&v<1){c.globalAlpha=1-v;c.strokeStyle=theme.sel;c.lineWidth=3;c.beginPath();c.arc(X,Y,12+v*22,0,TAU);c.stroke();c.globalAlpha=1}
 });
 
@@ -683,8 +718,21 @@ whenSeen(cv('dWind'),n=>{
 
 const STORY=['　峠の茶屋に着くころ、','日はもう山の端に触れて','いた。湯のみの湯気が、','夕焼けの色に染まる。','　「もう一杯どうです」','と、店の人が笑った。','帰り道は、まだ長い。'];
 const STORY_EN=['By the time I reached the','teahouse on the pass, the','sun was touching the hills.','Steam rose from my cup and','took on the color of dusk.','','“Another cup?” asked the','woman at the counter.','The road home was still long.'];
+
+const RUBY=[[['峠','とうげ'],['茶屋','ちゃや'],['着','つ']],[['日','ひ'],['山','やま'],['端','は'],['触','ふ']],[['湯','ゆ'],['湯気','ゆげ']],[['夕焼','ゆうや'],['色','いろ'],['染','そ']],[['一杯','いっぱい']],[['店','みせ'],['人','ひと'],['笑','わら']],[['帰','かえ'],['道','みち'],['長','なが']]];
+
+function readerBar(c,mode){const B=EN?['x','p','d','a','A','o']:['x','p','d','r','a','A','o'],g=31,w=B.length*g+10,x0=137-w/2,y=560;c.save();c.shadowColor='rgba(0,0,0,.22)';c.shadowBlur=9;c.shadowOffsetY=2;c.fillStyle='#fff';c.beginPath();c.roundRect(x0,y-19,w,38,19);c.fill();c.shadowColor='transparent';
+  c.fillStyle=c.strokeStyle='#3B2F22';c.textAlign='center';c.lineWidth=1.7;c.lineCap='round';
+  B.forEach((b,i)=>{const x=x0+5+g*(i+.5),tx=(s,z,f=SERIF,dy=0)=>{c.font=z+'px '+f;c.fillText(s,x,y+z*.36+dy)};
+    if(b==='x'){c.beginPath();c.moveTo(x-5,y-5);c.lineTo(x+5,y+5);c.moveTo(x+5,y-5);c.lineTo(x-5,y+5);c.stroke();c.save();c.globalAlpha*=.25;c.fillRect(x+g/2-.5,y-9,1,18);c.restore()}
+    if(b==='p'){c.beginPath();c.moveTo(x-4,y-7);c.lineTo(x+7,y);c.lineTo(x-4,y+7);c.fill()}
+    if(b==='d')EN?tx('↕',14,SANS):tx('横',14);
+    if(b==='r'){tx(['元','漢','漢字'][mode],mode===2?12:14,SERIF,2);tx(['もと','かん','かんじ'][mode],6,SANS,-9.5)}
+    if(b==='a')tx('A',12);if(b==='A')tx('A',18);
+    if(b==='o'){c.fillStyle='#F6EFE2';c.beginPath();c.arc(x,y,7,0,TAU);c.fill();c.strokeStyle='#8A7B69';c.lineWidth=1.2;c.stroke();c.fillStyle=c.strokeStyle='#3B2F22'}});
+  c.restore();return x0+5+g*3.5}
 whenSeen(cv('dRead'),n=>{
-  const L=7000,t=still?3500:n%L,c=scaled(cv('dRead')),v=io((t-1500)/500)*(1-io((t-6300)/450));
+  const L=9000,t=still?6500:n%L,c=scaled(cv('dRead')),v=io((t-1500)/500)*(1-io((t-8400)/450));
   page(c,0,90);
   c.fillStyle='#F2B53A';c.fillRect(20,392,234,54);c.fillStyle='#4A3208';c.font='15px '+SANS;c.textAlign='center';c.fillText('Ad',137,425);c.textAlign='start';
   drawFan(c,137,566,126,0,null);
@@ -692,8 +740,11 @@ whenSeen(cv('dRead'),n=>{
   const fa=clamp((t-950)/200)*clamp((1550-t)/150);if(fa>0)finger(c,184,560,fa);
   if(v>0){c.save();c.beginPath();c.arc(184,560,v*700,0,TAU);c.clip();c.fillStyle='#F6EFE2';c.fillRect(0,0,W,HH);c.fillStyle='#3B2F22';c.textAlign='center';
     const col=(s,x,y,z,g)=>{c.font=z+'px '+SERIF;[...s].forEach((h,i)=>{const p='、。'.includes(h),b='「」'.includes(h);c.save();c.translate(x+(p?z*.6:0),y+i*g-(p?z*.6:0));if(b){c.translate(0,-z*.36);c.rotate(Math.PI/2);c.translate(0,z*.36)}c.fillText(h,0,0);c.restore()})};
-    if(EN){c.textAlign='start';c.font='23px '+SERIF;c.fillText('Over the pass at dusk',22,78);c.font='16.5px '+SERIF;STORY_EN.forEach((s,i)=>{c.globalAlpha=clamp((t-1900-i*80)/300);c.fillText(s,22,122+i*28)});c.globalAlpha=1;drawFan(c,137,566,126,0,null);c.restore();return}
-    col('夕暮れの峠をこえて',240,66,24,30);STORY.forEach((s,i)=>{c.globalAlpha=clamp((t-1900-i*90)/300);col(s,196-i*25,66,17,27)});c.globalAlpha=1;c.textAlign='start';drawFan(c,137,566,126,0,null);c.restore()}
+    if(EN){c.textAlign='start';c.font='23px '+SERIF;c.fillText('Over the pass at dusk',22,78);c.font='16.5px '+SERIF;STORY_EN.forEach((s,i)=>{c.globalAlpha=clamp((t-1900-i*80)/300);c.fillText(s,22,122+i*28)});c.globalAlpha=1;readerBar(c,0);c.restore();return}
+    col('夕暮れの峠をこえて',240,66,24,30);STORY.forEach((s,i)=>{c.globalAlpha=clamp((t-1900-i*90)/300);col(s,200-i*27,66,17,27)});
+    const mode=t<4300?0:t<5200?1:2,ra=clamp((t-5250)/350),kana=(x,y,z,g,s,list)=>{let from=0;for(const[w,k]of list){const p=s.indexOf(w,from);from=p+w.length;const L=w.length*g,st=Math.min(7.6,(L+6)/k.length),mid=y+p*g-z*.36+(w.length-1)*g/2;c.font='7px '+SERIF;[...k].forEach((h,i)=>c.fillText(h,x+z*.5+4.5,mid+(i-(k.length-1)/2)*st+2.6))}};
+    if(ra>0){c.globalAlpha=ra;c.textAlign='center';kana(240,66,24,30,'夕暮れの峠をこえて',[['夕暮','ゆうぐ'],['峠','とうげ']]);STORY.forEach((s,i)=>kana(200-i*27,66,17,27,s,RUBY[i]))}
+    c.globalAlpha=1;c.textAlign='start';const bx=readerBar(c,mode);for(const s of[4300,5200]){const a=clamp((t-s+350)/150)*clamp((s+180-t)/130);if(a>0)finger(c,bx,562,a)}c.restore()}
 });
 </script>
 </body>
