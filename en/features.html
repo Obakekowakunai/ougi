@@ -437,7 +437,9 @@ function drawFan(c,x,y,R,p,sel,t=theme,icons=true,turn=0){
   c.restore();
 }
 function hit(dx,dy,R){const d=Math.hypot(dx,dy);if(d<R*.36||d>R*1.15)return null;let a=Math.atan2(dy,dx)/D;if(a<0)a+=360;const i=Math.floor((a-180)/(180/N));return i>=0&&i<N?i:null}
-const clamp=v=>Math.max(0,Math.min(1,v)), out=v=>1-Math.pow(1-clamp(v),3), io=v=>{v=clamp(v);return v*v*(3-2*v)};
+const clamp=v=>Math.max(0,Math.min(1,v)), out=v=>1-Math.pow(1-clamp(v),3), io=v=>{v=clamp(v);return v*v*(3-2*v)},
+  
+  jo=v=>{v=clamp(v);if(v===0||v===1)return v;const b=(s,p,q)=>3*(1-s)*(1-s)*s*p+3*(1-s)*s*s*q+s*s*s;let l=0,h=1;for(let i=0;i<18;i++){const m=(l+h)/2;b(m,.3,.1)<v?l=m:h=m}return b((l+h)/2,0,1)};
 function fit(cv){const d=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);c.globalAlpha=1;c.textAlign='start';c.clearRect(0,0,w,h);return[c,w,h]}
 function whenSeen(cv,draw){let on=false,id=0;const tick=n=>{draw(n);if(on&&!still)id=requestAnimationFrame(tick)};
   new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;if(v&&!on){on=true;id=requestAnimationFrame(tick)}else if(!v){on=false;cancelAnimationFrame(id)}}).observe(cv);
@@ -622,7 +624,7 @@ const TABS=['夕暮れ','山道','星空','港町','花市','雪国'].map(site),
 whenSeen(cv('dTabs'),n=>{
   const L=6800,t=still?3900:n%L,c=scaled(cv('dTabs')),X=137,Y=566,R=126,flip=Math.floor(n/L)%2,go=still?0:io((t-5000)/450);
   if(go<=0)page(c,0,60);else{const w=W*go;page(c,0,60,-w);page(c,1,0,W-w)}
-  const m=t<2900,p=m?(t<2650?out((t-700)/600):1-io((t-2650)/200)):(t<4800?out((t-2900)/500):1-io((t-4800)/220)),k=m?1:1;
+  const m=t<2900,p=m?(t<2650?jo((t-700)/480):1-io((t-2650)/200)):(t<4800?jo((t-2900)/440):1-io((t-4800)/220)),k=m?1:1;
   const at=(i,n,r)=>[X+Math.cos(segA(i,n))*r,Y+Math.sin(segA(i,n))*r],a=at(1,7,92),b=at(1,6,92);
   let f=[X,Y-io((t-600)/450)*70];if(t>1300){const q=io((t-1300)/350);f=[lerp(X,a[0],q),lerp(Y-70,a[1],q)]}if(t>3500){const q=io((t-3500)/450);f=[lerp(a[0],b[0],q),lerp(a[1],b[1],q)]}
   const sel=m?(t>1580?1:null):(t>3850&&t<4830?1:null);
@@ -636,7 +638,7 @@ whenSeen(cv('dTabs'),n=>{
 
 whenSeen(cv('dSpin'),n=>{
   const L=6400,t=still?2150:n%L,c=scaled(cv('dSpin')),X=137,Y=440,R=126;page(c,0,60);
-  const open=out((t-300)/600),close=t>5700?1-io((t-5700)/250):1,p=open*close,s1=io((t-1600)/1000),s2=io((t-3900)/1000),s=180*(s1-s2);
+  const open=jo((t-300)/480),close=t>5700?1-io((t-5700)/250):1,p=open*close,s1=io((t-1600)/1000),s2=io((t-3900)/1000),s=180*(s1-s2);
   dim(c,p);
   
   const rims=(turn,l,g)=>{const N=TABS.length,seg=180*p/N,u=R/140;c.lineCap='round';c.lineWidth=1.6*u;c.strokeStyle=shade(theme.base,.82);

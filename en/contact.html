@@ -251,7 +251,9 @@ function drawFan(c,x,y,R,p,sel,t=theme,icons=true,turn=0){
   c.restore();
 }
 function hit(dx,dy,R){const d=Math.hypot(dx,dy);if(d<R*.36||d>R*1.15)return null;let a=Math.atan2(dy,dx)/D;if(a<0)a+=360;const i=Math.floor((a-180)/(180/N));return i>=0&&i<N?i:null}
-const clamp=v=>Math.max(0,Math.min(1,v)), out=v=>1-Math.pow(1-clamp(v),3), io=v=>{v=clamp(v);return v*v*(3-2*v)};
+const clamp=v=>Math.max(0,Math.min(1,v)), out=v=>1-Math.pow(1-clamp(v),3), io=v=>{v=clamp(v);return v*v*(3-2*v)},
+  
+  jo=v=>{v=clamp(v);if(v===0||v===1)return v;const b=(s,p,q)=>3*(1-s)*(1-s)*s*p+3*(1-s)*s*s*q+s*s*s;let l=0,h=1;for(let i=0;i<18;i++){const m=(l+h)/2;b(m,.3,.1)<v?l=m:h=m}return b((l+h)/2,0,1)};
 function fit(cv){const d=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);c.globalAlpha=1;c.textAlign='start';c.clearRect(0,0,w,h);return[c,w,h]}
 function whenSeen(cv,draw){let on=false,id=0;const tick=n=>{draw(n);if(on&&!still)id=requestAnimationFrame(tick)};
   new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;if(v&&!on){on=true;id=requestAnimationFrame(tick)}else if(!v){on=false;cancelAnimationFrame(id)}}).observe(cv);

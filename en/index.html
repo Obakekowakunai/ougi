@@ -379,7 +379,9 @@ function drawFan(c,x,y,R,p,sel,t=theme,icons=true,turn=0){
   c.restore();
 }
 function hit(dx,dy,R){const d=Math.hypot(dx,dy);if(d<R*.36||d>R*1.15)return null;let a=Math.atan2(dy,dx)/D;if(a<0)a+=360;const i=Math.floor((a-180)/(180/N));return i>=0&&i<N?i:null}
-const clamp=v=>Math.max(0,Math.min(1,v)), out=v=>1-Math.pow(1-clamp(v),3), io=v=>{v=clamp(v);return v*v*(3-2*v)};
+const clamp=v=>Math.max(0,Math.min(1,v)), out=v=>1-Math.pow(1-clamp(v),3), io=v=>{v=clamp(v);return v*v*(3-2*v)},
+  
+  jo=v=>{v=clamp(v);if(v===0||v===1)return v;const b=(s,p,q)=>3*(1-s)*(1-s)*s*p+3*(1-s)*s*s*q+s*s*s;let l=0,h=1;for(let i=0;i<18;i++){const m=(l+h)/2;b(m,.3,.1)<v?l=m:h=m}return b((l+h)/2,0,1)};
 function fit(cv){const d=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);c.globalAlpha=1;c.textAlign='start';c.clearRect(0,0,w,h);return[c,w,h]}
 function whenSeen(cv,draw){let on=false,id=0;const tick=n=>{draw(n);if(on&&!still)id=requestAnimationFrame(tick)};
   new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;if(v&&!on){on=true;id=requestAnimationFrame(tick)}else if(!v){on=false;cancelAnimationFrame(id)}}).observe(cv);
@@ -545,7 +547,10 @@ function drawHero(n){
   const dt=Math.min(50,n-H.last);H.last=n;
   if(!H.manual&&!still&&n>H.next){setOpen(!H.to);H.next=n+(H.to?4200:2600)}
   if(H.manual&&!H.drag&&n>H.next){H.manual=false}
-  if(!H.drag){H.p+=(H.to-H.p)*(1-Math.exp(-dt/(H.to?170:110)));if(Math.abs(H.to-H.p)<.002)H.p=H.to}
+  if(H.drag||!H.to||H.p===1)H.at=0;
+  if(!H.drag){
+    if(H.to&&H.p<1){if(!H.at){H.at=n;H.from=H.p}H.p=H.from+(1-H.from)*jo((n-H.at)/520)}
+    else if(!H.to){H.p*=Math.exp(-dt/110);if(H.p<.002)H.p=0}}
   const[c,w,h]=fit(hc),g=geo();
   if(H.p>.01){                         
     c.save();c.translate(g.x,g.y);c.scale(1,.86);const s=g.R*1.75,q=c.createRadialGradient(0,0,g.R*.3,0,0,s);q.addColorStop(0,theme.ink);q.addColorStop(1,theme.ink+'00');c.globalAlpha=.42*H.p;c.fillStyle=q;c.fillRect(-w,-s,w*2,s*2);c.restore();
@@ -675,7 +680,7 @@ SNS.forEach(([k,u],i)=>{const e=document.createElement(u?'a':'button'),r=125;if(
 repaint.push(paint);paint();
 new IntersectionObserver((e,o)=>{if(!e[e.length-1].isIntersecting)return;o.disconnect();
   if(navigator.canShare)fetch('../ogp-en.png').then(r=>r.ok?r.blob():null).then(b=>{if(b)card=new File([b],'ougi.png',{type:'image/png'})}).catch(()=>{});
-  if(still)return;const t0=performance.now();(function f(t){op=out((t-t0-150)/900);paint();if(t-t0<1100)requestAnimationFrame(f)})(t0)},{threshold:.5}).observe(fan);
+  if(still)return;const t0=performance.now();(function f(t){op=jo((t-t0-150)/750);paint();if(t-t0<1100)requestAnimationFrame(f)})(t0)},{threshold:.5}).observe(fan);
 }
 </script>
 </body>
