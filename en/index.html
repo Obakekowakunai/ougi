@@ -263,7 +263,7 @@ body{line-height:1.7}
   <section class="words">
     <div>
       <h2>We don’t collect your data</h2>
-      <p>No developer servers, no accounts, no in-app ads, no analytics. Your bookmarks and history stay on your device.</p>
+      <p>No developer servers, no accounts, no in-app ads, no analytics. Your history and memos stay on your device. Bookmarks are also saved to your own Google Drive, but only if you turn sync on.</p>
       <p>Searches, site icons and every other case where Ougi connects to the outside are listed in the <a href="https://obakekowakunai.github.io/ougi-privacy/#ougi-privacy-policy">privacy policy</a>.</p>
     </div>
     <div>
@@ -293,7 +293,7 @@ body{line-height:1.7}
   <a href="https://obakekowakunai.github.io/ougi-privacy/#ougi-privacy-policy">Privacy policy</a>
   <a href="contact.html">Contact</a>
   <span>© 2026 Obake-kowakunai</span>
-  <span>Google Play is a trademark of Google LLC.</span>
+  <span>Google Play and Google Drive are trademarks of Google LLC.</span>
   <span>Social network logos belong to their owners.</span>
 </footer>
 
@@ -589,7 +589,6 @@ whenSeen(document.getElementById('demoFan'),n=>{
   if(p>.01){c.fillStyle=`rgba(0,0,0,${.25*p})`;c.fillRect(0,0,274,594)}
   drawFan(c,X,Y,R,p,sel);
   if(!still){glimmer(c,X,Y,R,n,clamp((t-2800)/500)*clamp((4000-t)/150));openFx(c,X,Y,R,(t-2150)/sceneMs(theme),theme,Math.floor(n/L)+7)}
-  if(sel!=null)pill(c,ITEMS[i][0],Y-R-54,1);
   const upv=io((t-2000)/500);let fx=X,fy=Y-upv*92;if(slide>0){fx=X+(tx-X)*slide;fy=(Y-92)+(ty-(Y-92))*slide}
   const a=clamp((t-1700)/250)*clamp((4250-t)/200);if(a>0)finger(c,fx,fy,a);
 });

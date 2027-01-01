@@ -222,9 +222,9 @@ body{line-height:1.7}
 <section class="group" id="fan">
   <h2>Get more from the fan</h2>
   <div class="feature">
-    <div class="phone"><canvas id="dTabs" role="img" aria-label="Waiting on Tabs spreads the open tabs across the fan, and picking one switches to it"></canvas></div>
+    <div class="phone"><canvas id="dTabs" role="img" aria-label="Waiting on Tabs spreads the open tabs across the fan, pausing shows a small preview, and letting go switches to it"></canvas></div>
     <h3 class="tate">Pick tabs from the fan.</h3>
-    <div class="say"><p>Rest on Tabs for a moment and your open tabs spread across the fan.</p><p class="how">Bookmarks work the same way.</p></div>
+    <div class="say"><p>Rest on Tabs for a moment and your open tabs spread across the fan.</p><p class="how">Pause on a tab to see a small preview of the page.<br>Bookmarks work the same way.</p></div>
   </div>
   <div class="feature flip">
     <div class="phone"><canvas id="dSpin" role="img" aria-label="Tracing below the fan spins it and brings the next set of tabs around"></canvas></div>
@@ -276,6 +276,7 @@ body{line-height:1.7}
     <div><dt>Read later</dt><dd>Set aside pages that catch your eye.</dd></div>
     <div><dt>Print or PDF</dt><dd>Print a page or save it as a PDF.</dd></div>
     <div><dt>Backup</dt><dd>Put bookmarks, memos, history and settings in a single file. You get a reminder if it’s been a while.</dd></div>
+    <div><dt>Sync with Google Drive</dt><dd>Keep bookmarks the same in Ougi on your other devices. Off by default.</dd></div>
     <div><dt>Password autofill</dt><dd>Fill in passwords saved in Google Password Manager or a similar service. Ougi doesn’t store them.</dd></div>
     <div><dt>Share buttons</dt><dd>Share buttons on websites open your apps, such as X and LINE.</dd></div>
   </dl></div>
@@ -364,7 +365,7 @@ body{line-height:1.7}
   <a href="https://obakekowakunai.github.io/ougi-privacy/#ougi-privacy-policy">Privacy policy</a>
   <a href="contact.html">Contact</a>
   <span>© 2026 Obake-kowakunai</span>
-  <span>Google Translate and Google Safe Browsing are services of Google LLC.</span>
+  <span>Google Translate, Google Drive and Google Safe Browsing are services of Google LLC.</span>
 </footer>
 
 <script>
@@ -621,18 +622,24 @@ const site=n=>{const[bg,...sh]=FAV[n].map((v,i)=>i?[v[0],P(v[1])]:v),box=new Pat
 const TABS=['夕暮れ','山道','星空','港町','花市','雪国'].map(site),TABS2=['朝市','古書店','温泉','汽車'].map(site);
 
 
+function peek(c,a){if(a<=0)return;const w=230,h=138,x=(W-w)/2,y=125,z=.92+.08*a;c.save();c.globalAlpha=a;c.translate(137,y+88);c.scale(z,z);c.translate(-137,-y-88);
+  c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=16;c.shadowOffsetY=4;c.fillStyle='#fff';c.beginPath();c.roundRect(x,y,w,h+40,10);c.fill();c.shadowColor='transparent';
+  c.save();c.beginPath();c.roundRect(x,y,w,h,[10,10,0,0]);c.clip();c.translate(x,y);c.scale(w/W,w/W);page(c,1,0);c.restore();
+  c.textAlign='start';c.fillStyle='#1D1B20';c.font='12px '+SANS;c.fillText('After the mountain rain',x+10,y+h+17);c.fillStyle='#6B6675';c.font='9.5px '+SANS;c.fillText('yamamichi.example',x+10,y+h+31);c.restore()}
+
+
 whenSeen(cv('dTabs'),n=>{
-  const L=6800,t=still?3900:n%L,c=scaled(cv('dTabs')),X=137,Y=566,R=126,flip=Math.floor(n/L)%2,go=still?0:io((t-5000)/450);
+  const L=8300,t=still?5200:n%L,c=scaled(cv('dTabs')),X=137,Y=566,R=126,flip=Math.floor(n/L)%2,go=still?0:io((t-6500)/450);
   if(go<=0)page(c,0,60);else{const w=W*go;page(c,0,60,-w);page(c,1,0,W-w)}
-  const m=t<2900,p=m?(t<2650?jo((t-700)/480):1-io((t-2650)/200)):(t<4800?jo((t-2900)/440):1-io((t-4800)/220)),k=m?1:1;
+  const m=t<2900,p=m?(t<2650?jo((t-700)/480):1-io((t-2650)/200)):(t<6300?jo((t-2900)/440):1-io((t-6300)/220)),k=m?1:1;
   const at=(i,n,r)=>[X+Math.cos(segA(i,n))*r,Y+Math.sin(segA(i,n))*r],a=at(1,7,92),b=at(1,6,92);
   let f=[X,Y-io((t-600)/450)*70];if(t>1300){const q=io((t-1300)/350);f=[lerp(X,a[0],q),lerp(Y-70,a[1],q)]}if(t>3500){const q=io((t-3500)/450);f=[lerp(a[0],b[0],q),lerp(a[1],b[1],q)]}
-  const sel=m?(t>1580?1:null):(t>3850&&t<4830?1:null);
+  const sel=m?(t>1580?1:null):(t>3850&&t<6330?1:null);
   dim(c,m&&t>2650?1:!m&&t<3400?1:p);
   if(m)drawFan(c,X,Y,R,p,sel);else drawFan(c,X,Y,R,p,sel,theme,TABS);
-  if(sel!=null)pill(c,m?'Tabs':'After the mountain rain',Y-R-54,1);
   if(m&&t>1700&&t<2650){c.strokeStyle='#fff';c.lineWidth=3;c.beginPath();c.arc(f[0],f[1],21,-Math.PI/2,-Math.PI/2+TAU*clamp((t-1700)/900));c.stroke()}
-  const al=clamp((t-300)/250)*clamp((4950-t)/150);if(al>0)finger(c,f[0],f[1],al);
+  const al=clamp((t-300)/250)*clamp((6450-t)/150);if(al>0)finger(c,f[0],f[1],al);
+  peek(c,io((t-4300)/220)*(1-io((t-6300)/180)));
 });
 
 
@@ -654,7 +661,7 @@ const WORD='cafes nearby',MORE=['open now','with wifi','for lunch','breakfast'];
 function searchBox(c,p,t){
   const rr=(x,y,w,h,r,col)=>{c.fillStyle=col;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()},
     glass=(x,y,k,col)=>{c.save();c.translate(x,y);c.scale(k,k);c.fillStyle=col;c.fill(ITEMS[3][1],'evenodd');c.restore()},
-    n=Math.floor(clamp((t-5700)/900)*WORD.length),word=WORD.slice(0,n),rows=t>6500?MORE.length:0,ink='#1D1B20',sub='#49454F',AC=accent(),X=9,Y0=12,FW=W-18-12;
+    n=Math.floor(clamp((t-5700)/900)*WORD.length),word=WORD.slice(0,n),rows=t>6500?MORE.length:0,ink='#1D1B20',sub='#49454F',AC=accent(),X=9,Y0=HH-184-8-52,FW=W-18-12,RH=rows?rows*31+8:0;
   c.fillStyle=`rgba(0,0,0,${.28*p})`;c.fillRect(0,0,W,HH);
   
   c.save();c.translate(0,(1-p)*190);rr(0,HH-184,W,184,0,'#E9E8EE');
@@ -662,8 +669,8 @@ function searchBox(c,p,t){
   rr(9,HH-135+39,30,32,5,'#D3D1DB');rr(W-39,HH-96,30,32,5,'#D3D1DB');rr(9,HH-57,38,32,16,'#D3D1DB');rr(53,HH-57,W-106,32,5,'#fff');rr(W-47,HH-57,38,32,16,AC);
   c.restore();
   
-  c.save();c.globalAlpha=p;c.translate(0,(1-p)*-11);
-  c.shadowColor='rgba(123,104,224,.35)';c.shadowBlur=18;c.shadowOffsetY=5;rr(X,Y0,W-18,52+(rows?rows*31+8:0),20,'#fff');c.shadowColor='transparent';c.shadowBlur=0;c.shadowOffsetY=0;
+  c.save();c.globalAlpha=p;c.translate(0,(1-p)*11);
+  c.shadowColor='rgba(123,104,224,.35)';c.shadowBlur=18;c.shadowOffsetY=5;rr(X,Y0-RH,W-18,52+RH,20,'#fff');c.shadowColor='transparent';c.shadowBlur=0;c.shadowOffsetY=0;
   rr(X+6,Y0+6,FW,40,20,'#F2EFF8');glass(X+16,Y0+18,.68,sub);
   c.font='14px '+SANS;c.textAlign='start';
   const tx=X+41,ty=Y0+31;
@@ -673,9 +680,9 @@ function searchBox(c,p,t){
   c.strokeStyle=sub;c.lineWidth=1.6;c.lineCap='round';c.beginPath();c.moveTo(cx-4,cy-4);c.lineTo(cx+4,cy+4);c.moveTo(cx+4,cy-4);c.lineTo(cx-4,cy+4);c.stroke();
   c.fillStyle=AC;c.beginPath();c.arc(ax,cy,14.5,0,TAU);c.fill();
   c.strokeStyle='#fff';c.lineCap='butt';c.lineWidth=1.7;c.beginPath();c.moveTo(ax-6,cy);c.lineTo(ax+5,cy);c.moveTo(ax,cy-5.5);c.lineTo(ax+5.5,cy);c.lineTo(ax,cy+5.5);c.stroke();
-  for(let r=0;r<rows;r++){const y=Y0+52+r*31;glass(X+14,y+8,.62,ink);c.fillStyle=ink;c.font='13.5px '+SANS;c.fillText(WORD+' '+MORE[r],tx,y+21);
+  for(let r=0;r<rows;r++){const y=Y0-2-(r+1)*31;glass(X+14,y+8,.62,ink);c.fillStyle=ink;c.font='13.5px '+SANS;c.fillText(WORD+' '+MORE[r],tx,y+21);
     
-    const x=X+W-18-21,z=y+16;c.strokeStyle=sub;c.lineWidth=1.3;c.beginPath();c.moveTo(x+4,z+4);c.lineTo(x-4,z-4);c.moveTo(x-4,z+1.5);c.lineTo(x-4,z-4);c.lineTo(x+1.5,z-4);c.stroke()}
+    const x=X+W-18-21,z=y+16;c.strokeStyle=sub;c.lineWidth=1.3;c.beginPath();c.moveTo(x+4,z-4);c.lineTo(x-4,z+4);c.moveTo(x-4,z-1.5);c.lineTo(x-4,z+4);c.lineTo(x+1.5,z+4);c.stroke()}
   c.restore()}
 
 
